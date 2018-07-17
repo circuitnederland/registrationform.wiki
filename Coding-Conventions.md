@@ -1,4 +1,8 @@
 # Git Procedures
+Some procedures for:
+- [development](#development),
+- [testing](#testing),
+- [deploying](#deployment).
 
 ## Development
 Development is normally done in the 'develop' branch. Or, if more appropriate, in a separate branch derived from develop if you would like to develop a new feature or to keep changes from a new developer apart for some time.
