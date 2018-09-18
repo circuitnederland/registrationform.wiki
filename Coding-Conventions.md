@@ -5,6 +5,8 @@ Some procedures for:
 - [deploying](#deployment).
 
 ## Development
+To find issues you can work on, you can use "is:issue -label:resolved is:open" to filter [issues that have not been resolved](https://github.com/circuitnederland/registrationform/issues?q=is%3Aissue+-label%3Aresolved+is%3Aopen) yet.
+
 Development is normally done in the 'develop' branch. Or, if more appropriate, in a separate branch derived from develop if you would like to develop a new feature or to keep changes from a new developer apart for some time.
 
 In Git Bash the currently active branch is visible in brackets at the end of the prompt. For example:
@@ -48,6 +50,8 @@ $ git config --global core.editor "'F:/Program Files/Notepad++/notepad++.exe' -m
 In GitHub any issue with the label 'resolved' is ready for testing. This does not mean it is also on the testenvironment yet. At the moment we do not use a convention for deploying things to the testenvironment. Maybe in the future we could create a small textfile on the testenvironment, containing just the date of the last time code was deployed to test.
 
 If you would like to test a resolved issue that has not been deployed to test yet, you could do a git pull to your local environment and test the develop branch there. Maybe it is usually better to test things on the testenvironment, because this resembles the production environment more closely (for example being Linux instead of Windows). Also note that your local environment is only about the PHP part of things, using the testenvironment of Cyclos (presuming you do not have a complete running Cyclos environment locally).
+
+To find [issues that may be ready for testing](https://github.com/circuitnederland/registrationform/issues?q=is%3Aissue+-label%3Atested+label%3Aresolved+is%3Aopen), filter the issues list with "is:issue -label:tested label:resolved is:open".
 
 When you have tested an issue and find it it is solved, you can confirm the issue is indeed solved by adding the label 'tested' to the issue on GitHub. If you find the issue is not solved, create a comment on the GitHub issue describing your findings. [*Note: should we assign issues to people? Or do you receive an e-mail anyway if a comment is added to an issue you have worked on?*]
 
