@@ -59,12 +59,12 @@ When you have tested an issue and find it it is solved, you can confirm the issu
 Once all 'resolved' isues in GitHub are labeled 'tested', a new release can be created and deployed to the production environment[*]. The procedure to do this consists of several steps:
 1. Merge the develop branch into the master branch, either by creating a Pull Request from the develop branch in GitHub and accepting it in the master branch in GitHub, or by merging the develop branch locally in the master branch and pushing that to the remote on GitHub.
 2. Decide the version number of the release, of the format 'x.y.z'. If it is a normal release, increase the minor number (for example increase 1.3.x to 1.4.0). If it is a major release, increase the major number (for example 1.3.x to 2.0.0). If it is a patch, it is probably a hotfix, not coming from the develop branch, but committed directly in master.
-3. Describe the changes of this release in the CHANGELOG.txt.
+3. Describe the changes of this release in the CHANGELOG.md.
 4. Check the deployment list. If the deployment list contains 'Deployment Tasks for next release', change that section to 'Deployment Tasks for release x.y.z'.
-5. Commit and push the changes to the CHANGELOG.txt and optionally the deployment list, using a commit message saying 'Prepare release x.y.z'.
+5. Commit and push the changes to the CHANGELOG.md and optionally the deployment list, using a commit message saying 'Prepare release x.y.z'.
 6. In GitHub create a new Release, naming it 'vx.y.z', for example 'v1.3.0'. The 'v' prefix is just a convention.
 7. Manually transfer the PHP files to the production environment.
-8. Manually apply all changes listed in the deployment list for this release in the production environment of Cyclos.
+8. Manually apply all changes listed in the deployment list for this release in the production environment of Cyclos and copy-paste all changed file contents in the cyclos_configuration/scripts/ directory into the correct scripts or parameter sections in Cyclos.
 9. Merge the changes of the master branch into the develop branch.
 
 [*] There may still be open issues before deploying a new release to production. There should not be resolved issues that have not been tested.
