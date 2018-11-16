@@ -41,7 +41,7 @@ $ git push
 $ git config --global core.editor "'F:/Program Files/Notepad++/notepad++.exe' -multiInst -nosession"
 ```
 * If your commit resolves an issue in GitHub, end the commit message body with 'Fixes #123', where 123 is the issue number.
-* If your commit is part of a fix for an issue in GitHub but not a complete fix yet, you can use 'References #123' in your commit message body. Note: including just '#123' is technically enough for GitHub to connect the commit with the issue. Using 'References #123' is just a convention.
+* If your commit is part of a fix for an issue in GitHub but not a complete fix yet, you can use 'References #123' or 'Belongs to #123' in your commit message body. Note: including just '#123' is technically enough for GitHub to connect the commit with the issue. Using 'References #123' or 'Belongs to #123' is just a convention.
 * If your commit resolves an issue in GitHub, manually add the label 'resolved' to the issue in GitHub. This makes it easier to filter issues that are ready for testing.
 * If your fix involves changing something within Cyclos (this may be a configuration setting or a groovy script), you need to add a description of what needs to be changed in Cyclos to the deployment list. Make the change to the deployment list part of your commit(s), together with possible changes in the PHP code. The deployment list is stored in the git repo, in `cyclos_configuration\DEPLOYMENT.md`.
 * If the deployment list does not contain any other tasks yet for the next release, start with a new heading at the top of the list, called 'Deployment Tasks for next release'.
@@ -57,14 +57,22 @@ When you have tested an issue and find it it is solved, you can confirm the issu
 
 ## Deployment
 Once all 'resolved' isues in GitHub are labeled 'tested', a new release can be created and deployed to the production environment[*]. The procedure to do this consists of several steps:
-1. Merge the develop branch into the master branch, either by creating a Pull Request from the develop branch in GitHub and accepting it in the master branch in GitHub, or by merging the develop branch locally in the master branch and pushing that to the remote on GitHub.
+1. Merge the develop branch into the master branch:
+* In the develop branch in GitHub click the 'Pull Request' link or the 'New pull request' button . Fill in a title like 'Develop v1.1 release' and a body like 'For an overview of what is changed, see the commit list.'. Then, click 'Create Pull Request'.
+* Accept the PR in the master branch in GitHub by clicking 'Merge pull request'. Leave the title to something like 'Merge pull request #123 from circuitnederland/develop' and the description to whatever you filled in in the previous step, for example 'Develop v1.1 release' and click 'Confirm merge'.
+* Close any issues that are labeled 'resolved' but were not closed automatically by the previous step (commits that have 'Fixes #123' in their commit message will automatically close the corresponding issue as soon as the commit is merged into the master branch).
 2. Decide the version number of the release, of the format 'x.y.z'. If it is a normal release, increase the minor number (for example increase 1.3.x to 1.4.0). If it is a major release, increase the major number (for example 1.3.x to 2.0.0). If it is a patch, it is probably a hotfix, not coming from the develop branch, but committed directly in master.
-3. Describe the changes of this release in the CHANGELOG.md.
-4. Check the deployment list. If the deployment list contains 'Deployment Tasks for next release', change that section to 'Deployment Tasks for release x.y.z'.
-5. Commit and push the changes to the CHANGELOG.md and optionally the deployment list, using a commit message saying 'Prepare release x.y.z'.
-6. In GitHub create a new Release, naming it 'vx.y.z', for example 'v1.3.0'. The 'v' prefix is just a convention.
+3. Switch to the master branch. For example in VSCode click the branch name in the bottom left and choose to checkout 'master'. Next, click the Synchronize button next to the branch name (which would now be 'master').
+4. Describe the changes of this release in the CHANGELOG.md.
+5. Check the deployment list. If the deployment list contains 'Deployment Tasks for next release', change that section to 'Deployment Tasks for release x.y.z'.
+6. Commit and push the changes to the CHANGELOG.md and optionally the deployment list to the master branch, using a commit message saying 'Prepare release vx.y.z'.
+6. In GitHub go to the release tab and click 'Draft a new release'. In the box 'tag version (Choose an existing tag, or create a new tag on publish)' fill in: vx.y.z. Leave the target on 'master'. Leave the title empty, fill in the description with something like 'Release x.y.z'.
 7. Manually transfer the PHP files to the production environment.
 8. Manually apply all changes listed in the deployment list for this release in the production environment of Cyclos and copy-paste all changed file contents in the cyclos_configuration/scripts/ directory into the correct scripts or parameter sections in Cyclos.
-9. Merge the changes of the master branch into the develop branch.
+9. Merge the changes of the master branch into the develop branch:
+* First switch back to the develop branch, for example in VSCode click the branch name in the bottom left and choose to checkout 'develop'. Then click the Synchronize button next to the branch name (which would now be 'develop').
+* Now merge the commits from master into develop making sure not to create a merge commit. Do this by executing a command (in VSCode the terminal window is opened with ctrl-j):
+`$ git merge --ff-only master`
+* Next, click Synchronize to push the changes to the develop branch on the GitHub remote.
 
 [*] There may still be open issues before deploying a new release to production. There should not be resolved issues that have not been tested.
