@@ -65,7 +65,7 @@ Once all 'resolved' isues in GitHub are labeled 'tested', a new release can be c
 3. Switch to the master branch. For example in VSCode click the branch name in the bottom left and choose to checkout 'master'. Next, click the Synchronize button next to the branch name (which would now be 'master').
 4. Describe the changes of this release in the CHANGELOG.md.
 5. Check the deployment list. If the deployment list contains 'Deployment Tasks for next release', change that section to 'Deployment Tasks for release x.y.z'.
-6. Commit and push the changes to the CHANGELOG.md and optionally the deployment list to the master branch, using a commit message saying 'Prepare release vx.y.z'.
+6. Commit and push the changes to the CHANGELOG.md and optionally the deployment list to the master branch, using a commit message saying 'Create release vx.y.z'.
 6. In GitHub go to the release tab and click 'Draft a new release'. In the box 'tag version (Choose an existing tag, or create a new tag on publish)' fill in: vx.y.z. Leave the target on 'master'. Leave the title empty, fill in the description with something like 'Release x.y.z' and click 'Publish release'.
 7. Manually transfer the PHP files to the production environment.
 8. Manually apply all changes listed in the deployment list for this release in the production environment of Cyclos and copy-paste all changed file contents in the cyclos_configuration/scripts/ directory into the correct scripts or parameter sections in Cyclos.
